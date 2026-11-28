@@ -1,63 +1,72 @@
 # 🍷 Sommelier de Bolso
 
-## Sobre o projeto
-
-O **Sommelier de Bolso** é um cardápio digital para bares e restaurantes que usa **IA generativa** para sugerir harmonizações de sabores a partir do próprio cardápio. A cada item escolhido, o cliente recebe a **sugestão da casa**: o item que mais combina com o pedido, com uma frase curta explicando o porquê. Ele continua livre para escolher qualquer outro item.
-
-Cada item também mostra um aviso de **possíveis alérgenos**, que vem de um cadastro fixo e não é decidido pela IA.
+Cardápio digital para bares e restaurantes que usa **IA generativa** para sugerir harmonizações de sabores a partir do próprio cardápio. A cada item escolhido, o cliente recebe a **sugestão da casa** (o item que mais combina, com uma frase explicando o porquê) e continua livre para escolher qualquer outro item. Cada item também mostra um aviso de **possíveis alérgenos**, vindo de um cadastro fixo e não decidido pela IA.
 
 > Projeto de portfólio (AWS re/Start). O estabelecimento e o cardápio são fictícios.
 
-## Arquitetura proposta ☁️
+## 🏗️ Arquitetura Proposta (Serverless na AWS)
 
-```mermaid
-flowchart LR
-    C(["👤 Cliente<br/>cardápio no celular"])
+> A arquitetura abaixo é uma **proposta** e ainda não está implantada.
 
-    subgraph FRONT["🌐 Front-end"]
-        CF["Amazon CloudFront"]
-        S3["Amazon S3<br/>cardápio web"]
-    end
-
-    subgraph BACK["⚙️ Back-end serverless"]
-        APIGW["Amazon API Gateway"]
-        LAMBDA["AWS Lambda · Python<br/>regras do pedido, validação<br/>e reserva por regras"]
-    end
-
-    subgraph DADOS["🧠 Dados e IA"]
-        DDB[("Amazon DynamoDB<br/>itens, perfis, alérgenos<br/>e disponibilidade")]
-        BR["Amazon Bedrock<br/>harmonização e justificativa"]
-    end
-
-    CW["📊 Amazon CloudWatch<br/>logs e métricas"]
-
-    C -->|"1. abre o cardápio"| CF
-    CF --> S3
-    C -->|"2. escolhe um item"| APIGW
-    APIGW --> LAMBDA
-    LAMBDA -->|"3. lê cardápio e alérgenos"| DDB
-    LAMBDA -->|"4. pede a sugestão"| BR
-    LAMBDA -.->|"logs"| CW
+```
+[Cliente no cardápio digital (celular)]
+       │ (1. Escolhe um item do cardápio)
+       ▼
+[Amazon API Gateway] ──▶ [AWS Lambda (Python)]
+                                │
+                                ▼ (2. Consulta cardápio, perfis de sabor e alérgenos)
+                         [Amazon DynamoDB]
+                                │
+                                ▼ (3. Pede a harmonização, com o cardápio como contexto)
+                         [Amazon Bedrock]
+                                │
+                                ▼ (4. Valida a resposta; se inválida, usa as regras de reserva)
+[Cliente no cardápio digital] ◀── [AWS Lambda / API Gateway]
+                                   (5. Sugestão da casa + aviso de alérgenos)
 ```
 
-### Como uma sugestão é gerada
+- **Amazon S3 + CloudFront:** hospedagem e entrega do cardápio web.
+- **Amazon DynamoDB:** armazenamento de itens, perfis de sabor, alérgenos e disponibilidade.
+- **Amazon Bedrock:** geração da sugestão e da justificativa, usando o cardápio como contexto.
+- **AWS Lambda & API Gateway:** integração serverless em Python entre o cardápio e o modelo de IA, com validação da resposta.
+- **Amazon CloudWatch:** monitoramento de logs, latência e disponibilidade.
 
-1. O cliente abre o cardápio, entregue pelo CloudFront a partir do S3.
-2. Ao escolher um item, o front-end chama a API.
-3. A Lambda lê no DynamoDB o cardápio, os perfis de sabor, os alérgenos e a disponibilidade.
-4. A Lambda envia ao Bedrock o cardápio e o pedido atual e recebe a sugestão com a justificativa.
-5. A Lambda **valida a resposta** (o item precisa existir, estar disponível e não estar no pedido). Se for inválida, usa as regras de harmonização cadastradas como reserva.
-6. A sugestão volta ao cliente, junto com o aviso de alérgenos do item.
+## 💻 Protótipo Funcional em Python
 
-| Serviço | Função |
-|---|---|
-| **S3 + CloudFront** | Hospedam e entregam o cardápio web |
-| **API Gateway** | Recebe as requisições do cardápio |
-| **Lambda (Python)** | Aplica as regras do pedido, chama a IA e valida a resposta |
-| **Amazon Bedrock** | Gera a sugestão e a justificativa, usando o cardápio como contexto |
-| **DynamoDB** | Guarda itens, perfis de sabor, alérgenos e disponibilidade |
-| **CloudWatch** | Registra logs e métricas |
+Para validar a lógica do pedido, da sugestão e dos alérgenos antes da implantação na nuvem, foi desenvolvido um protótipo local em Python, sem dependências externas. Nele, a etapa de IA é simulada por uma tabela de 50 harmonizações cadastradas, que na arquitetura final continua como reserva.
 
-## Status
+**Funcionalidades implementadas:**
+- **Cardápio na tela inicial:** os itens aparecem por categoria, escolhidos por número (os códigos internos ficam ocultos).
+- **Sugestão da casa:** após cada item, mostra o perfil de sabor e uma frase explicando a harmonização. A sugestão considera o pedido inteiro e vale nos dois sentidos (comida → bebida e bebida → comida).
+- **Cliente livre:** a sugestão nunca é obrigatória, e o cliente pode escolher qualquer item a qualquer momento.
+- **Aviso de possíveis alérgenos:** o ícone **ⓘ** ao lado do nome indica itens com alérgenos. O comando `I` + número (ex.: `I5`) abre o aviso com cada alérgeno e sua origem.
+- **Validação da sugestão:** só são sugeridos itens existentes, disponíveis e ainda não pedidos.
+- **Pedido:** itens indisponíveis ocultos, remoção de itens e finalização com confirmação. Preços e total são opcionais.
+- **Testes automatizados** das regras de sugestão, dos alérgenos e do pedido.
 
-Protótipo em **Python no terminal**, ainda sem os serviços da AWS e sem a chamada à IA. A arquitetura acima é uma **proposta** e ainda não está implantada.
+**Comandos no terminal:** `número` (pedir), `I`+número (alérgenos), `M` (cardápio), `P` (pedido), `R` (remover), `F` (finalizar).
+
+## 🚀 Como Executar Localmente
+
+1. Clone este repositório:
+
+```bash
+git clone https://github.com/Marieligois/cardapio-sommelier-ia.git
+cd cardapio-sommelier-ia
+```
+
+2. Execute o script em Python (requer Python 3.7+):
+
+```bash
+python sommelier.py
+```
+
+3. Para rodar os testes:
+
+```bash
+python -m unittest test_sommelier -v
+```
+
+## Autor:
+
+Desenvolvido por **Marieli Góis** — Estudante de Cloud Computing (AWS re/Start). 
