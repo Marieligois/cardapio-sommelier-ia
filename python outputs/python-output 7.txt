@@ -1,0 +1,77 @@
+
+============================================================
+                 BAR RE START - CARDÁPIO
+============================================================
+  ⓘ = possíveis alérgenos. Digite I + número do item (ex.: I5) para ver.
+
+--- ENTRADAS ---
+   1. Mandioca crocante ⓘ
+      Mandioca frita, manteiga de ervas e molho de alho.
+   2. Asinhas barbecue ⓘ
+      Asinhas de frango fritas, molho barbecue e gergelim.
+   3. Bolinho de queijo ⓘ
+      Bolinhos empanados de queijo muçarela com geleia de pimenta.
+   4. Camarão ao alho e limão ⓘ
+      Camarões salteados na manteiga, alho, limão e salsinha.
+
+--- COMIDAS E LANCHES ---
+   5. Hambúrguer bacon ⓘ
+      Pão brioche, hambúrguer bovino, queijo cheddar, bacon, alface, tomate e molho da casa.
+   6. Chicken crispy ⓘ
+      Pão brioche, frango empanado, queijo, salada de repolho e maionese temperada.
+   7. Pulled pork ⓘ
+      Pão artesanal, carne suína desfiada, molho barbecue e cebola caramelizada.
+   8. Sanduíche de calabresa ⓘ
+      Pão francês, linguiça calabresa acebolada, queijo e vinagrete.
+   9. Pizza quatro queijos ⓘ
+      Massa artesanal, muçarela, gorgonzola, parmesão e requeijão.
+  10. Tilápia grelhada ⓘ
+      Filé de tilápia, batatas rústicas, limão e ervas frescas.
+
+--- BEBIDAS ---
+  11. IPA artesanal ⓘ
+      Cerveja de alta intensidade de lúpulo, amargor pronunciado e notas cítricas.
+  12. Red Ale ⓘ
+      Cerveja de coloração âmbar, com notas de caramelo e malte tostado.
+  13. Pilsen ⓘ
+      Cerveja leve, refrescante e com amargor suave.
+  14. Stout ⓘ
+      Cerveja escura com notas de café, chocolate amargo e malte torrado.
+  15. Vinho branco seco ⓘ
+      Vinho de acidez marcante, com notas cítricas e frutadas.
+  16. Vinho tinto ⓘ
+      Vinho de corpo médio, com taninos perceptíveis e notas de frutas escuras.
+  17. Mojito
+      Rum, limão, hortelã, açúcar e água com gás.
+  18. Aperol Spritz ⓘ
+      Aperitivo, espumante, água com gás e laranja.
+  19. Limonada de morango ⓘ
+      Limão, morango, água e açúcar.
+  20. Suco de maracujá
+      Polpa de maracujá, água e açúcar.
+
+--- SOBREMESAS ---
+  21. Brigadeiro de colher ⓘ
+      Leite condensado, chocolate e manteiga.
+  22. Cheesecake de frutas vermelhas ⓘ
+      Base de biscoito, creme de queijo e calda de frutas vermelhas.
+  23. Brownie com sorvete ⓘ
+      Brownie de chocolate meio amargo com sorvete de baunilha.
+  24. Mousse de maracujá ⓘ
+      Polpa de maracujá, leite condensado e creme de leite.
+  25. Churros com doce de leite ⓘ
+      Massa frita, açúcar, canela e doce de leite.
+
+============================================================
+
+Digite o número do item que deseja pedir, I + número para ver alérgenos (ex.: I5) ou F para finalizar: i 25
+
+------------------------------------------------------------
+  ⓘ POSSÍVEIS ALÉRGENOS - Churros com doce de leite
+   • Glúten: massa
+   • Ovo: massa
+   • Leite: doce de leite
+  Informação orientativa. Em caso de alergia, avise o atendimento.
+------------------------------------------------------------
+
+Próximo item (número) | I+nº alérgenos | M cardápio | P pedido | R remover | F finalizar:
